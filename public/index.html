@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="theme-color" content="#2a0f2e">
+  <title>¿Cuánto Me Conocés? · juego para parejas</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💞</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><div class="floaties"></div></div>
+
+  <!-- INICIO -->
+  <section id="home" class="screen">
+    <div class="logo">
+      <div class="logo-heart">💞</div>
+      <h1>¿Cuánto <span>Me Conocés?</span></h1>
+      <p class="tag">El juego de tablero para parejas: el juego pregunta, tu pareja inventa las opciones… y vos tenés que adivinar la verdadera.</p>
+    </div>
+    <div class="card home-card">
+      <div id="inviteBanner" class="invite hidden">Tu pareja te invitó a la sala <b id="inviteCode"></b> 💌</div>
+      <label class="lbl" for="nameInput">Tu nombre</label>
+      <input id="nameInput" class="input" maxlength="16" placeholder="¿Cómo te llamás?" autocomplete="nickname">
+      <label class="lbl">Elegí tu ficha</label>
+      <div id="avatarGrid" class="avatar-grid"></div>
+      <div id="joinBox" class="hidden">
+        <button id="joinInviteBtn" class="btn btn-primary btn-big">Entrar a la sala</button>
+        <button id="createInsteadBtn" class="btn btn-link">o crear una sala nueva</button>
+      </div>
+      <div id="createBox">
+        <button id="createBtn" class="btn btn-primary btn-big">💌 Crear sala</button>
+        <div class="or"><span>o unite con el código de tu pareja</span></div>
+        <div class="row">
+          <input id="codeInput" class="input code-input" maxlength="5" placeholder="CÓDIGO" autocapitalize="characters" autocomplete="off">
+          <button id="joinCodeBtn" class="btn btn-secondary">Unirme</button>
+        </div>
+      </div>
+      <p id="homeError" class="error"></p>
+    </div>
+    <button class="btn btn-link" data-open="rules">📖 ¿Cómo se juega?</button>
+  </section>
+
+  <!-- SALA DE ESPERA -->
+  <section id="lobby" class="screen hidden">
+    <div class="card lobby-card">
+      <div class="lobby-head">
+        <div><div class="muted small">Código de sala</div><div id="lobbyCode" class="room-code"></div></div>
+        <button class="btn btn-ghost icon-btn" data-open="rules" title="Reglas">📖</button>
+      </div>
+      <div class="share">
+        <input id="shareLink" class="input" readonly>
+        <button id="copyBtn" class="btn btn-secondary">Copiar</button>
+        <button id="shareBtn" class="btn btn-secondary hidden">Compartir</button>
+      </div>
+      <p class="muted small">Mandale el link a tu pareja: lo abre desde el celu o la compu y entra directo.</p>
+      <div id="lobbyPlayers" class="couple"></div>
+      <h3 class="sec-title">Corazones para ganar</h3>
+      <div id="targetSeg" class="seg"></div>
+      <p class="muted small">Hay un corazón por cada color. El primero en juntar los que elijan, gana.</p>
+      <button id="startBtn" class="btn btn-primary btn-big">💞 ¡Empezar!</button>
+      <p id="waitHost" class="muted center hidden">Esperando a que empiece quien creó la sala…</p>
+      <button id="leaveBtn" class="btn btn-link">Salir de la sala</button>
+    </div>
+  </section>
+
+  <!-- PARTIDA -->
+  <section id="game" class="screen hidden">
+    <header class="topbar">
+      <div class="brand">💞 <b>Sala <span id="gameCode"></span></b></div>
+      <div class="top-actions">
+        <button id="soundBtn" class="btn btn-ghost icon-btn" title="Sonido">🔊</button>
+        <button class="btn btn-ghost icon-btn" data-open="rules" title="Reglas">📖</button>
+      </div>
+    </header>
+    <div id="playersBar" class="players-bar"></div>
+    <div class="board-wrap">
+      <svg id="board" viewBox="0 0 1000 1000" aria-label="Tablero"></svg>
+      <div id="center" class="center-box">
+        <div id="dice" class="dice"><span>🎲</span></div>
+        <div id="status" class="status"></div>
+        <div id="centerBtns" class="center-btns"></div>
+        <div id="centerTimer" class="timer-txt"></div>
+      </div>
+    </div>
+    <div id="legend" class="legend"></div>
+    <div class="reactions" id="reactions"></div>
+    <ul id="feed" class="feed"></ul>
+  </section>
+
+  <!-- HOJA DE PREGUNTA / RETO / COLOR -->
+  <div id="sheet" class="modal hidden">
+    <div class="sheet card">
+      <div class="timebar"><i id="timebarFill"></i></div>
+      <div id="sheetBody"></div>
+    </div>
+  </div>
+
+  <!-- GANADOR -->
+  <div id="winModal" class="modal hidden">
+    <div class="card win-card">
+      <div class="trophy">🏆</div>
+      <h2 id="winTitle"></h2>
+      <div id="winStats" class="win-stats"></div>
+      <button id="againBtn" class="btn btn-primary btn-big">🔁 Jugar otra vez</button>
+      <button id="homeBtn" class="btn btn-link">Volver al inicio</button>
+    </div>
+  </div>
+
+  <!-- REGLAS -->
+  <div id="rules" class="modal hidden">
+    <div class="card rules-card">
+      <h2>📖 ¿Cómo se juega?</h2>
+      <ol>
+        <li>Uno crea la sala y le manda el link a su pareja. Juegan cada uno desde su dispositivo.</li>
+        <li>En tu turno tirás el dado y elegís si avanzar o retroceder.</li>
+        <li>Cada color es una temática de pareja. Si caés en un color, el juego te hace una pregunta <b>sobre tu pareja</b> (o sobre la relación).</li>
+        <li>💌 <b>Tu pareja escribe las opciones</b>: la respuesta verdadera y hasta 3 falsas para confundirte. Si la pregunta no aplica, puede cambiarla.</li>
+        <li>Elegís una opción. Si acertás, ganás el <b>corazón de ese color</b>. Si no… ¡te engañó! 🙈</li>
+        <li>🌈 <b>Comodín</b> y 🏁 <b>Salida</b>: elegís el color. 🔁 <b>Tirá de nuevo</b>. 💋 <b>Reto</b>: una prenda romántica.</li>
+        <li>Gana quien junte primero los corazones acordados.</li>
+      </ol>
+      <div id="rulesLegend" class="legend"></div>
+      <button class="btn btn-primary" data-close="rules">¡Dale!</button>
+    </div>
+  </div>
+
+  <div id="reactLayer" class="react-layer"></div>
+  <div id="toasts" class="toasts"></div>
+  <canvas id="confetti"></canvas>
+
+  <script src="/board.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

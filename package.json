@@ -1,0 +1,13 @@
+{
+  "name": "cuanto-me-conoces",
+  "version": "1.0.0",
+  "description": "Juego de tablero online para parejas: el juego pregunta, tu pareja escribe las opciones y vos adivinás la verdadera.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
